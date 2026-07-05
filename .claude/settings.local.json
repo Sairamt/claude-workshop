@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(python3 *)",
+      "mcp__billing-cost-management-mcp__cost-explorer",
+      "Bash(kill 396206)",
+      "Bash(npm test *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "billing-cost-management-mcp"
+  ]
+}

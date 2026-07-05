@@ -1,0 +1,9 @@
+{
+  "name": "greeting-plugin",
+  "version": "1.0.0",
+  "description": "Generate friendly team greeting messages",
+  "author": {
+    "name": "Your Team Name",
+    "email": "team@example.com"
+  }
+}

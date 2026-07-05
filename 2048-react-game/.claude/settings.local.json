@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": [
+    "billing-cost-management-mcp"
+  ],
+  "enableAllProjectMcpServers": true
+}

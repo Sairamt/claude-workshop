@@ -1,0 +1,5 @@
+{
+  "enabledMcpjsonServers": [
+    "billing-cost-management-mcp"
+  ]
+}

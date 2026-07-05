@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Game Project Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 60px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* Slide 1: Title Slide */
+        .slide-1 {
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 3.5rem;
+            color: #232F3E;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .accent-bar {
+            width: 400px;
+            height: 8px;
+            background: #FF9900;
+            margin: 30px auto;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 2rem;
+            color: #232F3E;
+            margin-top: 30px;
+        }
+
+        /* Slide 2: Features */
+        .slide-2 {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .slide-2 h1 {
+            font-size: 3rem;
+            color: #232F3E;
+            font-weight: bold;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 4px;
+            background: #FF9900;
+            margin-bottom: 50px;
+        }
+
+        .features-list {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            padding-left: 40px;
+        }
+
+        .feature-bullet {
+            width: 16px;
+            height: 16px;
+            background: #FF9900;
+            border-radius: 50%;
+            margin-right: 20px;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 1.5rem;
+            color: #232F3E;
+            line-height: 1.6;
+        }
+
+        /* Slide 3: EPCC Workflow */
+        .slide-3 {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .slide-3 h1 {
+            font-size: 3rem;
+            color: #232F3E;
+            font-weight: bold;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .epcc-phases {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 30px;
+        }
+
+        .phase-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .phase-name {
+            background: #FF9900;
+            color: #FFFFFF;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 15px 30px;
+            min-width: 180px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .phase-description {
+            font-size: 1.2rem;
+            color: #232F3E;
+            margin-left: 30px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            color: #FF9900;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #FF9900;
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #FF9900;
+            opacity: 0.9;
+        }
+
+        .nav-btn:disabled {
+            background: #232F3E;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1rem;
+            color: #232F3E;
+            font-weight: bold;
+        }
+
+        /* Print styles for PDF export */
+        @media print {
+            .slide {
+                page-break-after: always;
+                display: flex !important;
+                position: relative;
+            }
+            .nav-controls, .slide-counter {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-1 active">
+            <h1>2048 Game Project Overview</h1>
+            <div class="accent-bar"></div>
+            <p class="subtitle">Built with EPCC Workflow</p>
+        </div>
+
+        <!-- Slide 2: Features -->
+        <div class="slide slide-2">
+            <h1>Key Features</h1>
+            <div class="header-bar"></div>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text"><strong>Score History</strong> - Track player performance over time</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text"><strong>Leaderboard</strong> - Competitive rankings and achievements</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text"><strong>Game State Persistence</strong> - Save and resume gameplay</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text"><strong>Modern Tech Stack</strong> - Built with React + TypeScript</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: EPCC Workflow -->
+        <div class="slide slide-3">
+            <h1>EPCC Workflow Overview</h1>
+            <div class="header-bar"></div>
+            <div class="epcc-phases">
+                <div class="phase-item">
+                    <div class="phase-name">Explore</div>
+                    <div class="phase-description">Thorough codebase understanding and requirements gathering</div>
+                </div>
+                <div class="phase-item">
+                    <div class="phase-name">Plan</div>
+                    <div class="phase-description">Strategic design with architectural considerations</div>
+                </div>
+                <div class="phase-item">
+                    <div class="phase-name">Code</div>
+                    <div class="phase-description">Implementation with confidence and best practices</div>
+                </div>
+                <div class="phase-item">
+                    <div class="phase-name">Commit</div>
+                    <div class="phase-description">Final validation and quality assurance</div>
+                </div>
+            </div>
+            <div class="footer">Built with customer obsession and innovation</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / 3
+    </div>
+    <div class="nav-controls">
+        <button class="nav-btn" id="prev-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" id="next-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+
+            document.getElementById('current-slide').textContent = n + 1;
+
+            // Update button states
+            document.getElementById('prev-btn').disabled = n === 0;
+            document.getElementById('next-btn').disabled = n === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>

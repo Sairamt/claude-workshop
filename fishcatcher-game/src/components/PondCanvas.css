@@ -1,0 +1,16 @@
+.pond-canvas {
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  cursor: crosshair;
+  background: #4a90e2;
+  transition: transform 0.2s ease;
+}
+
+.pond-canvas:hover {
+  transform: scale(1.01);
+}
+
+.pond-canvas:active {
+  transform: scale(0.99);
+}

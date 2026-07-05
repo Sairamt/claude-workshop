@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "my-team-marketplace",
+  "version": "1.0.0",
+  "description": "My team's custom plugins and skills",
+  "owner": {
+    "name": "Your Team Name",
+    "email": "team@example.com"
+  },
+  "plugins": [
+    {
+      "name": "greeting-plugin",
+      "version": "1.0.0",
+      "source": "./plugins/greeting-plugin",
+      "description": "Adds a greet skill for generating team greeting messages",
+      "category": "productivity"
+    }
+  ]
+}

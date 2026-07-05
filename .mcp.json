@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "billing-cost-management-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "awslabs.billing-cost-management-mcp-server@latest"
+      ],
+      "env": {}
+    }
+  }
+}

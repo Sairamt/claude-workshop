@@ -1,0 +1,76 @@
+.tile {
+  position: absolute;
+  width: 106.25px;
+  height: 106.25px;
+  border-radius: 3px;
+  font-size: 55px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 100ms ease-in-out;
+  animation: pop 200ms ease-in-out;
+  color: #776e65;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile-new {
+  animation: pop 200ms ease-in-out;
+}
+
+.tile-merged {
+  animation: merge 200ms ease-in-out;
+}
+
+@keyframes merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile-position-0-0 { transform: translate(0px, 0px); }
+.tile-position-0-1 { transform: translate(121.25px, 0px); }
+.tile-position-0-2 { transform: translate(242.5px, 0px); }
+.tile-position-0-3 { transform: translate(363.75px, 0px); }
+.tile-position-1-0 { transform: translate(0px, 121.25px); }
+.tile-position-1-1 { transform: translate(121.25px, 121.25px); }
+.tile-position-1-2 { transform: translate(242.5px, 121.25px); }
+.tile-position-1-3 { transform: translate(363.75px, 121.25px); }
+.tile-position-2-0 { transform: translate(0px, 242.5px); }
+.tile-position-2-1 { transform: translate(121.25px, 242.5px); }
+.tile-position-2-2 { transform: translate(242.5px, 242.5px); }
+.tile-position-2-3 { transform: translate(363.75px, 242.5px); }
+.tile-position-3-0 { transform: translate(0px, 363.75px); }
+.tile-position-3-1 { transform: translate(121.25px, 363.75px); }
+.tile-position-3-2 { transform: translate(242.5px, 363.75px); }
+.tile-position-3-3 { transform: translate(363.75px, 363.75px); }
+
+.tile-2 { background: #eee4da; }
+.tile-4 { background: #ede0c8; }
+.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile-128 { background: #edcf72; color: #f9f6f2; font-size: 45px; }
+.tile-256 { background: #edcc61; color: #f9f6f2; font-size: 45px; }
+.tile-512 { background: #edc850; color: #f9f6f2; font-size: 45px; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 35px; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 35px; }
+.tile-4096 { background: #3c3a32; color: #f9f6f2; font-size: 30px; }

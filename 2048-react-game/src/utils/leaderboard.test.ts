@@ -1,0 +1,141 @@
+import {
+  loadLeaderboard,
+  saveLeaderboard,
+  addLeaderboardEntry,
+  clearLeaderboard,
+  isTopScore,
+} from './leaderboard';
+import { LeaderboardData } from '../types/leaderboard';
+
+describe('leaderboard utilities', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  describe('loadLeaderboard', () => {
+    it('should return empty array when no data exists', () => {
+      const result = loadLeaderboard();
+      expect(result).toEqual([]);
+    });
+
+    it('should load saved leaderboard data', () => {
+      const mockData: LeaderboardData = [
+        {
+          id: '1',
+          score: 1000,
+          date: '2026-07-01T10:00:00.000Z',
+          tiles: 256,
+        },
+      ];
+      localStorage.setItem('leaderboard2048', JSON.stringify(mockData));
+
+      const result = loadLeaderboard();
+      expect(result).toEqual(mockData);
+    });
+
+    it('should handle corrupted data gracefully', () => {
+      localStorage.setItem('leaderboard2048', 'invalid json');
+      const consoleError = jest.spyOn(console, 'error').mockImplementation();
+
+      const result = loadLeaderboard();
+      expect(result).toEqual([]);
+      expect(consoleError).toHaveBeenCalled();
+
+      consoleError.mockRestore();
+    });
+  });
+
+  describe('saveLeaderboard', () => {
+    it('should save leaderboard data to localStorage', () => {
+      const mockData: LeaderboardData = [
+        {
+          id: '1',
+          score: 1000,
+          date: '2026-07-01T10:00:00.000Z',
+          tiles: 256,
+        },
+      ];
+
+      saveLeaderboard(mockData);
+
+      const stored = localStorage.getItem('leaderboard2048');
+      expect(stored).toBeTruthy();
+      expect(JSON.parse(stored!)).toEqual(mockData);
+    });
+  });
+
+  describe('addLeaderboardEntry', () => {
+    it('should add a new entry to empty leaderboard', () => {
+      const result = addLeaderboardEntry(1000, 256);
+
+      expect(result).toHaveLength(1);
+      expect(result[0].score).toBe(1000);
+      expect(result[0].tiles).toBe(256);
+    });
+
+    it('should sort entries by score descending', () => {
+      addLeaderboardEntry(1000, 256);
+      addLeaderboardEntry(2000, 512);
+      const result = addLeaderboardEntry(1500, 256);
+
+      expect(result[0].score).toBe(2000);
+      expect(result[1].score).toBe(1500);
+      expect(result[2].score).toBe(1000);
+    });
+
+    it('should limit to top 10 entries', () => {
+      for (let i = 1; i <= 12; i++) {
+        addLeaderboardEntry(i * 100, 128);
+      }
+
+      const result = loadLeaderboard();
+      expect(result).toHaveLength(10);
+      expect(result[0].score).toBe(1200);
+      expect(result[9].score).toBe(300);
+    });
+
+    it('should generate IDs for entries', () => {
+      const result = addLeaderboardEntry(1000, 256);
+      expect(result[0].id).toBeDefined();
+      expect(typeof result[0].id).toBe('string');
+      expect(result[0].id.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('clearLeaderboard', () => {
+    it('should remove leaderboard data from localStorage', () => {
+      addLeaderboardEntry(1000, 256);
+      expect(localStorage.getItem('leaderboard2048')).toBeTruthy();
+
+      clearLeaderboard();
+      expect(localStorage.getItem('leaderboard2048')).toBeNull();
+    });
+  });
+
+  describe('isTopScore', () => {
+    it('should return true when leaderboard has less than 10 entries', () => {
+      addLeaderboardEntry(1000, 256);
+      expect(isTopScore(500)).toBe(true);
+    });
+
+    it('should return true when score beats lowest entry', () => {
+      for (let i = 1; i <= 10; i++) {
+        addLeaderboardEntry(i * 100, 128);
+      }
+
+      expect(isTopScore(150)).toBe(true);
+    });
+
+    it('should return false when score does not beat lowest entry', () => {
+      for (let i = 1; i <= 10; i++) {
+        addLeaderboardEntry(i * 100, 128);
+      }
+
+      expect(isTopScore(50)).toBe(false);
+    });
+
+    it('should return true for empty leaderboard', () => {
+      expect(isTopScore(100)).toBe(true);
+    });
+  });
+});
